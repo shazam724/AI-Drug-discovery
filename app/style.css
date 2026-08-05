@@ -1,0 +1,146 @@
+/* ==========================
+   IMPORT FONT
+========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+html,body,[class*="css"]{
+    font-family:'Poppins',sans-serif;
+}
+
+/* ==========================
+BACKGROUND
+========================== */
+
+.stApp{
+
+background:
+radial-gradient(circle at top,#0d3d36 0%,#071016 45%,#02070b 100%);
+
+color:white;
+
+}
+
+/* Hide Streamlit Menu */
+
+#MainMenu{
+visibility:hidden;
+}
+
+footer{
+visibility:hidden;
+}
+
+header{
+visibility:hidden;
+}
+
+/* ==========================
+SIDEBAR
+========================== */
+
+section[data-testid="stSidebar"]{
+
+background:#081118;
+
+border-right:1px solid rgba(57,255,182,.25);
+
+}
+
+/* ==========================
+GLASS CARD
+========================== */
+
+.glass{
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(57,255,182,.18);
+
+border-radius:25px;
+
+padding:35px;
+
+box-shadow:0 0 35px rgba(57,255,182,.18);
+
+margin-bottom:25px;
+
+}
+
+/* ==========================
+TITLE
+========================== */
+
+.title{
+
+font-size:58px;
+
+font-weight:700;
+
+color:#3CFFD0;
+
+text-shadow:0 0 20px #3CFFD0;
+
+text-align:center;
+
+}
+
+/* ==========================
+SUBTITLE
+========================== */
+
+.subtitle{
+
+font-size:24px;
+
+text-align:center;
+
+color:white;
+
+}
+
+/* ==========================
+DESCRIPTION
+========================== */
+
+.description{
+
+font-size:18px;
+
+text-align:center;
+
+color:#c8d6dc;
+
+}
+
+/* ==========================
+METRIC CARD
+========================== */
+
+.metric-card{
+
+background:#111b22;
+
+border-radius:20px;
+
+padding:20px;
+
+text-align:center;
+
+border:1px solid rgba(57,255,182,.2);
+
+box-shadow:0 0 20px rgba(57,255,182,.1);
+
+transition:.4s;
+
+}
+
+.metric-card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 30px rgba(57,255,182,.35);
+
+}
