@@ -1,29 +1,22 @@
 import React from "react";
+import "./Navbar.css";
 
-export default function Navbar() {
+function Navbar() {
   return (
-    <nav className="bg-black border-b border-gray-700 h-16 flex items-center justify-between px-8">
+    <nav className="navbar">
 
-      <h1 className="text-3xl font-bold text-white">
-        NeoDrug AI
-      </h1>
+      <div className="logo">
+        🧬 NeoDrug AI
+      </div>
 
-      <div className="flex gap-10 text-gray-300 font-semibold">
-
-        <button className="hover:text-white">
-          Dashboard
-        </button>
-
-        <button className="hover:text-white">
-          Analytics
-        </button>
-
-        <button className="hover:text-white">
-          Reports
-        </button>
-
+      <div className="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/">Analysis</a>
+        <a href="/">About</a>
       </div>
 
     </nav>
   );
 }
+
+export default Navbar;

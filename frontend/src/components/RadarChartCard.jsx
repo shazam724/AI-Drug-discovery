@@ -1,11 +1,75 @@
-export default function RadarChartCard() {
-  return (
-    <div className="bg-[#181818] rounded-2xl p-6 border border-gray-700">
-      <h2 className="text-xl font-bold mb-4">Property Radar</h2>
+import React from "react";
+import {
+    RadarChart,
+    Radar,
+    PolarGrid,
+    PolarAngleAxis,
+    PolarRadiusAxis,
+    ResponsiveContainer
+} from "recharts";
 
-      <div className="h-56 flex items-center justify-center text-gray-500">
-        Radar Chart
-      </div>
-    </div>
-  );
+function RadarChartCard({ data }) {
+
+    if (!data) {
+        return (
+            <div className="card">
+                <h2>📊 Molecular Profile</h2>
+                <p>Analyze a molecule first.</p>
+            </div>
+        );
+    }
+
+    const chartData = [
+        {
+            property: "Mol Wt",
+            value: data.molecular_weight
+        },
+        {
+            property: "LogP",
+            value: data.logP
+        },
+        {
+            property: "HBD",
+            value: data.hydrogen_bond_donors
+        },
+        {
+            property: "HBA",
+            value: data.hydrogen_bond_acceptors
+        },
+        {
+            property: "Rot Bonds",
+            value: data.rotatable_bonds
+        }
+    ];
+
+    return (
+        <div className="card">
+
+            <h2>📊 Molecular Profile</h2>
+
+            <ResponsiveContainer width="100%" height={300}>
+
+                <RadarChart data={chartData}>
+
+                    <PolarGrid />
+
+                    <PolarAngleAxis dataKey="property" />
+
+                    <PolarRadiusAxis />
+
+                    <Radar
+                        dataKey="value"
+                        stroke="#00e5ff"
+                        fill="#00e5ff"
+                        fillOpacity={0.6}
+                    />
+
+                </RadarChart>
+
+            </ResponsiveContainer>
+
+        </div>
+    );
 }
+
+export default RadarChartCard;

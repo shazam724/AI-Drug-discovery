@@ -1,62 +1,97 @@
-import React,{useState} from "react";
+import React, { useState } from "react";
+
+import Navbar from "../components/Navbar";
+import Footer from "../components/footer";
 
 import SmilesInput from "../components/SmilesInput";
-import PropertyCard from "../components/PropertyCard";
 import MoleculeViewer from "../components/MoleculeViewer";
+import PropertyCard from "../components/PropertyCard";
 import AIAnalysis from "../components/AIAnalysis";
 
+import ReportButton from "../components/ReportButton";
+import PropertyChart from "../components/PropertyChart";
+import History from "../components/History";
 
-function Dashboard(){
+function Dashboard() {
 
-const [data,setData]=useState(null);
+  const [data, setData] = useState(null);
+  const [history, setHistory] = useState([]);
 
+  const handleData = (result) => {
 
-return(
+    setData(result);
 
-<div className="dashboard">
+    setHistory((previousHistory) => [
+      result,
+      ...previousHistory
+    ]);
 
+  };
 
-<h1>
-🧬 NeoDrug AI
-</h1>
+  return (
 
-<p>
-AI Powered Drug Discovery & Molecular Design
-</p>
+    <>
 
+      <Navbar />
 
+      <div className="dashboard">
 
-<SmilesInput setData={setData}/>
+        <h1>🧬 NeoDrug AI</h1>
 
+        <p>
+          AI Powered Drug Discovery & Molecular Property Prediction
+        </p>
 
+        <SmilesInput setData={handleData} />
 
-<div className="grid">
+        <ReportButton data={data} />
 
+        {/* Top Cards */}
 
-<MoleculeViewer 
-data={data}
-/>
+        <div className="grid">
 
+          <MoleculeViewer
+            data={data}
+          />
 
-<PropertyCard 
-data={data}
-/>
+          <PropertyCard
+            data={data}
+          />
 
+          <AIAnalysis
+            data={data}
+          />
 
-<AIAnalysis
-data={data}
-/>
+        </div>
 
+        <br />
 
-</div>
+        {/* Property Chart */}
 
+        <div className="grid">
 
-</div>
+          <PropertyChart
+            data={data}
+          />
 
+        </div>
 
-)
+        <br />
+
+        {/* Analysis History */}
+
+        <History
+          history={history}
+        />
+
+      </div>
+
+      <Footer />
+
+    </>
+
+  );
 
 }
-
 
 export default Dashboard;

@@ -1,13 +1,42 @@
-export default function SimilarityCard() {
-  return (
-    <div className="bg-[#181818] rounded-2xl p-6 border border-gray-700">
-      <h2 className="text-xl font-bold mb-4">Similar Molecules</h2>
+import React from "react";
 
-      <div className="space-y-3">
-        <p>Compound A-12 <span className="float-right">0.91</span></p>
-        <p>Compound B-07 <span className="float-right">0.87</span></p>
-        <p>Compound C-21 <span className="float-right">0.82</span></p>
-      </div>
-    </div>
-  );
+function SimilarityCard({ data }) {
+
+    if (!data || !data.similar_molecules) {
+
+        return (
+            <div className="card">
+                <h2>🔍 Similar Molecules</h2>
+                <p>No molecules found.</p>
+            </div>
+        );
+
+    }
+
+    return (
+
+        <div className="card">
+
+            <h2>🔍 Similar Molecules</h2>
+
+            {data.similar_molecules.map((item, index) => (
+
+                <div key={index} className="property">
+
+                    <p><b>Name:</b> {item.name}</p>
+
+                    <p><b>SMILES:</b> {item.smiles}</p>
+
+                    <p><b>Similarity:</b> {(item.similarity * 100).toFixed(2)}%</p>
+
+                </div>
+
+            ))}
+
+        </div>
+
+    );
+
 }
+
+export default SimilarityCard;

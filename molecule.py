@@ -6,11 +6,14 @@ from rdkit.Chem import Draw
 data = pd.read_csv("dataset/esol.csv")
 
 # First molecule
-smiles = data["smiles"][0]
+smiles = data["smiles"].iloc[0]
+
+print("SMILES:", smiles)
 
 mol = Chem.MolFromSmiles(smiles)
 
-# Save image
-Draw.MolToFile(mol, "images/molecule1.png")
-
-print("Molecule image saved successfully!")
+if mol is None:
+    print("Invalid SMILES!")
+else:
+    Draw.MolToFile(mol, "images/molecule1.png")
+    print("Molecule image saved successfully!")

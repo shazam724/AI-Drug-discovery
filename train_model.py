@@ -1,4 +1,5 @@
 import pandas as pd
+from pathlib import Path
 
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestRegressor
@@ -49,6 +50,8 @@ print("R2 Score            :", round(r2, 3))
 import joblib
 
 # Save the model
-joblib.dump(model, "models/drug_model.pkl")
+MODEL_PATH = Path(__file__).resolve().parent / "backend" / "models" / "drug_model.pkl"
+MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+joblib.dump(model, MODEL_PATH)
 
 print("Model saved successfully!")

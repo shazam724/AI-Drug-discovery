@@ -1,78 +1,51 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
+import axios from "axios";
 
-function SmilesInput({setData}){
+function SmilesInput({ setData }) {
+  const [smiles, setSmiles] = useState("");
+  const [loading, setLoading] = useState(false);
 
-const [smiles,setSmiles] = useState("");
+  const analyzeMolecule = async () => {
+    if (!smiles.trim()) {
+      alert("Please enter a SMILES string.");
+      return;
+    }
 
+    setLoading(true);
 
-const predictDrug = async()=>{
-console.log("Button clicked");
+    try {
+      const response = await axios.post(
+        "http://127.0.0.1:8000/predict",
+        {
+          smiles: smiles,
+        }
+      );
 
-try{
+      setData(response.data);
+    } catch (error) {
+      console.error(error);
+      alert("Failed to analyze molecule.");
+    }
 
-const response = await fetch(
-"http://127.0.0.1:8000/predict",
-{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify({
-smiles:smiles
-})
+    setLoading(false);
+  };
+
+  return (
+    <div className="input-section">
+
+      <input
+        type="text"
+        placeholder="Enter SMILES (Example: CCO)"
+        value={smiles}
+        onChange={(e) => setSmiles(e.target.value)}
+      />
+
+      <button onClick={analyzeMolecule}>
+        {loading ? "Analyzing..." : "Analyze Molecule"}
+      </button>
+
+    </div>
+  );
 }
-);
-
-
-const result = await response.json();
-
-console.log(result);
-
-setData(result);
-
-
-}
-
-catch(error){
-
-console.log(error);
-
-}
-
-
-}
-
-
-return(
-
-<div className="card">
-
-<h2>🧪 Molecule Input</h2>
-
-
-<input
-
-type="text"
-
-placeholder="Enter SMILES e.g. CCO"
-
-value={smiles}
-
-onChange={(e)=>setSmiles(e.target.value)}
-
-/>
-
-
-<button onClick={predictDrug}>
-Analyze Molecule
-</button>
-
-
-</div>
-
-)
-
-}
-
 
 export default SmilesInput;
